@@ -1,0 +1,1798 @@
+#usda 1.0
+(
+    endTimeCode = 1000000
+    metersPerUnit = 1
+    startTimeCode = 0
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def "Render" (
+    hide_in_stage_window = true
+    no_delete = true
+)
+{
+    def "OmniverseKit"
+    {
+        def "HydraTextures" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            def RenderProduct "omni_kit_widget_viewport_ViewportTexture_0" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </OmniverseKit_Persp>
+                token omni:rtx:background:source:texture:textureMode = "repeatMirrored"
+                token omni:rtx:background:source:type = "domeLight"
+                bool omni:rtx:dlss:frameGeneration = 0
+                string[] omni:rtx:material:db:flattener:ior_constant = ["ior_constant", "glass_ior"]
+                string[] omni:rtx:material:db:flattener:reflection_roughness_constant = ["reflection_roughness_constant", "frosting_roughness"]
+                string[] omni:rtx:material:db:flattener:transmittance_color = ["transmittance_color", "glass_color"]
+                bool omni:rtx:material:db:nonVisualMaterialCSV:enabled = 0
+                bool omni:rtx:material:db:syncLoads = 1
+                token omni:rtx:post:aa:op = "dlss"
+                token omni:rtx:post:dlss:execMode = "performance"
+                bool omni:rtx:post:registeredCompositing:invertColorCorrection = 1
+                bool omni:rtx:post:registeredCompositing:invertToneMap = 1
+                int omni:rtx:pt:clampSpp = 256
+                bool omni:rtx:pt:fireflyFilter:enabled = 0
+                bool omni:rtx:pt:lightcache:cached:dontResolveConflicts = 1
+                int omni:rtx:pt:limits:maxBounces = 8
+                int omni:rtx:pt:limits:maxGlossyBounces = 8
+                int omni:rtx:pt:maxSamplesPerLaunch = 2073600
+                int omni:rtx:pt:maxVolumeBounces = 4
+                bool omni:rtx:pt:meshLightSampling = 1
+                int omni:rtx:pt:mgpu:maxPixelsPerRegionExponent = 12
+                int omni:rtx:pt:samplesPerIteration = 16
+                int omni:rtx:pt:samplesPerPixel = 256
+                bool omni:rtx:raytracing:picking:occluded:enabled = 0
+                token omni:rtx:rendermode = "PathTracing"
+                color3f omni:rtx:rt:ambientLight:color = (0.1, 0.1, 0.1)
+                bool omni:rtx:rt:demoire = 0
+                bool omni:rtx:rt:directLighting:meshLightSampling = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:rt:fractionalOpacity = 1
+                int omni:rtx:rt:iesTextureRes = 1024
+                int omni:rtx:rt:indirectdiffuse:maxBounces = 4
+                int omni:rtx:rt:indirectdiffuse:samples = 2
+                bool omni:rtx:rt:lightcache:spatialCache:dontResolveConflicts = 1
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                bool omni:rtx:scene:hydra:mdlMaterialWarmup = 1
+                int omni:rtx:scene:hydra:subdivision:refinementLevel = 0
+                uint omni:rtx:viewTile:limit = 4294967295
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+
+            def RenderProduct "Replicator" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/Camera>
+                token omni:rtx:background:source:texture:textureMode = "repeatMirrored"
+                token omni:rtx:background:source:type = "domeLight"
+                bool omni:rtx:dlss:frameGeneration = 0
+                string[] omni:rtx:material:db:flattener:ior_constant = ["ior_constant", "glass_ior"]
+                string[] omni:rtx:material:db:flattener:reflection_roughness_constant = ["reflection_roughness_constant", "frosting_roughness"]
+                string[] omni:rtx:material:db:flattener:transmittance_color = ["transmittance_color", "glass_color"]
+                bool omni:rtx:material:db:nonVisualMaterialCSV:enabled = 0
+                bool omni:rtx:material:db:syncLoads = 1
+                token omni:rtx:post:aa:op = "dlss"
+                token omni:rtx:post:dlss:execMode = "performance"
+                bool omni:rtx:post:registeredCompositing:invertColorCorrection = 1
+                bool omni:rtx:post:registeredCompositing:invertToneMap = 1
+                int omni:rtx:pt:clampSpp = 256
+                bool omni:rtx:pt:fireflyFilter:enabled = 0
+                bool omni:rtx:pt:lightcache:cached:dontResolveConflicts = 1
+                int omni:rtx:pt:limits:maxBounces = 8
+                int omni:rtx:pt:limits:maxGlossyBounces = 8
+                int omni:rtx:pt:maxSamplesPerLaunch = 2073600
+                int omni:rtx:pt:maxVolumeBounces = 4
+                bool omni:rtx:pt:meshLightSampling = 1
+                int omni:rtx:pt:mgpu:maxPixelsPerRegionExponent = 12
+                int omni:rtx:pt:samplesPerIteration = 16
+                int omni:rtx:pt:samplesPerPixel = 256
+                bool omni:rtx:raytracing:picking:occluded:enabled = 0
+                token omni:rtx:rendermode = "PathTracing"
+                color3f omni:rtx:rt:ambientLight:color = (0.1, 0.1, 0.1)
+                bool omni:rtx:rt:demoire = 0
+                bool omni:rtx:rt:directLighting:meshLightSampling = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:rt:fractionalOpacity = 1
+                int omni:rtx:rt:iesTextureRes = 1024
+                int omni:rtx:rt:indirectdiffuse:maxBounces = 4
+                int omni:rtx:rt:indirectdiffuse:samples = 2
+                bool omni:rtx:rt:lightcache:spatialCache:dontResolveConflicts = 1
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                bool omni:rtx:scene:hydra:mdlMaterialWarmup = 1
+                int omni:rtx:scene:hydra:subdivision:refinementLevel = 0
+                uint omni:rtx:viewTile:limit = 4294967295
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+        }
+    }
+
+    def RenderSettings "OmniverseGlobalRenderSettings" (
+        prepend apiSchemas = ["OmniRtxSettingsGlobalRtAdvancedAPI_1", "OmniRtxSettingsGlobalPtAdvancedAPI_1"]
+        no_delete = true
+    )
+    {
+        rel products = [
+            </Render/OmniverseKit/HydraTextures/omni_kit_widget_viewport_ViewportTexture_0>,
+            </Render/OmniverseKit/HydraTextures/Replicator>,
+        ]
+    }
+
+    def "Vars"
+    {
+        def RenderVar "LdrColor" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            uniform string sourceName = "LdrColor"
+        }
+    }
+}
+
+def PhysicsScene "physicsScene" (
+    prepend apiSchemas = ["PhysxSceneAPI", "MaterialBindingAPI"]
+)
+{
+    rel material:binding:physics = </physicsScene/defaultMaterial> (
+        bindMaterialAs = "weakerThanDescendants"
+    )
+    vector3f physics:gravityDirection = (0, 0, -1)
+    float physics:gravityMagnitude = 9.81
+    float physxScene:bounceThreshold = 0.5
+    uniform token physxScene:broadphaseType = "MBP"
+    bool physxScene:enableCCD = 0
+    bool physxScene:enableGPUDynamics = 0
+    bool physxScene:enableStabilization = 0
+    float physxScene:frictionCorrelationDistance = 0.025
+    float physxScene:frictionOffsetThreshold = 0.04
+    uniform uint physxScene:minPositionIterationCount = 16
+    uniform token physxScene:solverType = "TGS"
+    uint physxScene:timeStepsPerSecond = 120
+
+    def Material "defaultMaterial" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 1
+        float physics:restitution = 0
+        float physics:staticFriction = 1
+    }
+}
+
+def "World"
+{
+    def Cube "table" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+    )
+    {
+        rel material:binding = </World/table/Looks/color>
+        rel material:binding:physics = </World/table/PhysicsMaterial> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double size = 1
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1.5, 1.2, 0.04)
+        double3 xformOp:translate = (0.45, 0, 0.98)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def "Looks"
+        {
+            def Material "color"
+            {
+                token outputs:surface.connect = </World/table/Looks/color/Shader.outputs:surface>
+
+                def Shader "Shader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.8, 0.78, 0.74)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.5
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Material "PhysicsMaterial" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 1
+        }
+    }
+
+    def Xform "Room" (
+        prepend references = @../assets/rooms/cozy_living_room/scene.usda@
+    )
+    {
+        float xformOp:rotateZ = 180
+        double3 xformOp:translate = (2.5919999556541486, 0.9736324279957043, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+        over "Physics" (
+            active = false
+        )
+        {
+        }
+    }
+
+    def "workbench"
+    {
+        def Cube "piece_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/workbench/piece_0/Looks/color>
+            double size = 1
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (0.055, 0.055, 0.96)
+            double3 xformOp:translate = (-0.22999999999999993, -0.5499999999999999, 0.48)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def "Looks"
+            {
+                def Material "color"
+                {
+                    token outputs:surface.connect = </World/workbench/piece_0/Looks/color/Shader.outputs:surface>
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.07, 0.075, 0.08)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.5
+                        token outputs:surface
+                    }
+                }
+            }
+        }
+
+        def Cube "piece_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/workbench/piece_1/Looks/color>
+            double size = 1
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (0.055, 0.055, 0.96)
+            double3 xformOp:translate = (-0.22999999999999993, 0.5499999999999999, 0.48)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def "Looks"
+            {
+                def Material "color"
+                {
+                    token outputs:surface.connect = </World/workbench/piece_1/Looks/color/Shader.outputs:surface>
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.07, 0.075, 0.08)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.5
+                        token outputs:surface
+                    }
+                }
+            }
+        }
+
+        def Cube "piece_2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/workbench/piece_2/Looks/color>
+            double size = 1
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (0.055, 0.055, 0.96)
+            double3 xformOp:translate = (1.13, -0.5499999999999999, 0.48)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def "Looks"
+            {
+                def Material "color"
+                {
+                    token outputs:surface.connect = </World/workbench/piece_2/Looks/color/Shader.outputs:surface>
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.07, 0.075, 0.08)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.5
+                        token outputs:surface
+                    }
+                }
+            }
+        }
+
+        def Cube "piece_3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/workbench/piece_3/Looks/color>
+            double size = 1
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (0.055, 0.055, 0.96)
+            double3 xformOp:translate = (1.13, 0.5499999999999999, 0.48)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def "Looks"
+            {
+                def Material "color"
+                {
+                    token outputs:surface.connect = </World/workbench/piece_3/Looks/color/Shader.outputs:surface>
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.07, 0.075, 0.08)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.5
+                        token outputs:surface
+                    }
+                }
+            }
+        }
+
+        def Cube "piece_4" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/workbench/piece_4/Looks/color>
+            double size = 1
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (1.4, 1.14, 0.07)
+            double3 xformOp:translate = (0.45, 0, 0.9149999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def "Looks"
+            {
+                def Material "color"
+                {
+                    token outputs:surface.connect = </World/workbench/piece_4/Looks/color/Shader.outputs:surface>
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (0.12, 0.13, 0.14)
+                        float inputs:metallic = 0
+                        float inputs:roughness = 0.5
+                        token outputs:surface
+                    }
+                }
+            }
+        }
+    }
+
+    def "Lights"
+    {
+        def RectLight "work"
+        {
+            float inputs:colorTemperature = 5200
+            bool inputs:enableColorTemperature = 1
+            float inputs:height = 1
+            float inputs:intensity = 900
+            float inputs:width = 1.2
+            double3 xformOp:translate = (0.45, 0, 2.35)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Camera "Camera"
+    {
+        float2 clippingRange = (0.05, 80)
+        float focalLength = 44
+        float focusDistance = 1.34
+        float horizontalAperture = 36
+        float verticalAperture = 20.25
+        quatd xformOp:orient = (0.888420855207646, 0.3850607613067393, 0.09936845638815264, 0.22926513910541413)
+        double3 xformOp:translate = (1, -0.85, 1.95)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def Xform "Franka" (
+        prepend apiSchemas = ["PhysxArticulationAPI"]
+        prepend references = @../assets/franka/panda_instanceable.usd@
+    )
+    {
+        bool physxArticulation:enabledSelfCollisions = 1
+        int physxArticulation:solverPositionIterationCount = 8
+        int physxArticulation:solverVelocityIterationCount = 0
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0, 0, 1)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "panda_link0" (
+            prepend apiSchemas = ["PhysxRigidBodyAPI"]
+        )
+        {
+            vector3f physics:angularVelocity = (0, 0, 0)
+            vector3f physics:velocity = (0, 0, 0)
+            bool physxRigidBody:disableGravity = 1
+            float physxRigidBody:maxDepenetrationVelocity = 5
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:translate = (7.450581e-9, 8.1490725e-10, -5.9604645e-8)
+        }
+
+        over "panda_link1" (
+            prepend apiSchemas = ["PhysxRigidBodyAPI"]
+        )
+        {
+            vector3f physics:angularVelocity = (6.573876e-10, 7.0944785e-11, 0.002192126)
+            vector3f physics:velocity = (0.0000011905198, -1.1222074e-7, -3.6523044e-13)
+            bool physxRigidBody:disableGravity = 1
+            float physxRigidBody:maxDepenetrationVelocity = 5
+            quatf xformOp:orient = (0.998738, -4.2768086e-8, -1.5599655e-8, -0.050223183)
+            float3 xformOp:translate = (3.0500814e-8, -1.6763806e-8, 0.33300018)
+        }
+
+        over "panda_link2" (
+            prepend apiSchemas = ["PhysxRigidBodyAPI"]
+        )
+        {
+            vector3f physics:angularVelocity = (-0.00043386445, -0.0043030083, 0.0021921266)
+            vector3f physics:velocity = (-0.0000061753058, 0.0000014060406, 0.0000015377568)
+            bool physxRigidBody:disableGravity = 1
+            float physxRigidBody:maxDepenetrationVelocity = 5
+            quatf xformOp:orient = (0.7039535, -0.69371086, 0.13698694, 0.066703066)
+            float3 xformOp:translate = (2.6077032e-8, -5.5879354e-9, 0.33300006)
+        }
+
+        over "panda_link3" (
+            prepend apiSchemas = ["PhysxRigidBodyAPI"]
+        )
+        {
+            vector3f physics:angularVelocity = (-0.0012619451, -0.0042195143, -0.00060266297)
+            vector3f physics:velocity = (-0.000018556706, 0.0000042283036, 0.000009252493)
+            bool physxRigidBody:disableGravity = 1
+            float physxRigidBody:maxDepenetrationVelocity = 5
+            quatf xformOp:orient = (0.97982174, -0.0057416777, 0.14409827, -0.1383911)
+            float3 xformOp:translate = (0.0897347, -0.009047822, 0.6358563)
+        }
+
+        over "panda_link4" (
+            prepend apiSchemas = ["PhysxRigidBodyAPI"]
+        )
+        {
+            vector3f physics:angularVelocity = (0.001909634, 0.0070955427, -0.0012043513)
+            vector3f physics:velocity = (-0.000024805262, 0.000004395649, 0.000006618054)
+            bool physxRigidBody:disableGravity = 1
+            float physxRigidBody:maxDepenetrationVelocity = 5
+            quatf xformOp:orient = (-0.016611628, -0.20104945, -0.65879536, 0.7247702)
+            float3 xformOp:translate = (0.1656485, -0.03155812, 0.6126909)
+        }
+
+        over "panda_link5" (
+            prepend apiSchemas = ["PhysxRigidBodyAPI"]
+        )
+        {
+            vector3f physics:angularVelocity = (0.00075567653, 0.0076203533, 0.0025823163)
+            vector3f physics:velocity = (-0.000052610383, 0.00000969044, -0.00000987038)
+            bool physxRigidBody:disableGravity = 1
+            float physxRigidBody:maxDepenetrationVelocity = 5
+            quatf xformOp:orient = (0.15717636, 0.20905629, 0.9645885, -0.034060165)
+            float3 xformOp:translate = (0.35240203, -0.101893306, 0.27440357)
+        }
+
+        over "panda_link6" (
+            prepend apiSchemas = ["PhysxRigidBodyAPI"]
+        )
+        {
+            vector3f physics:angularVelocity = (0.0060198177, 0.019194352, 0.0025824297)
+            vector3f physics:velocity = (-0.000060877246, 0.000013027821, -0.000029929963)
+            bool physxRigidBody:disableGravity = 1
+            float physxRigidBody:maxDepenetrationVelocity = 5
+            quatf xformOp:orient = (0.691065, 0.6910604, -0.14980055, -0.14974797)
+            float3 xformOp:translate = (0.352402, -0.101893306, 0.27440357)
+        }
+
+        over "panda_link7" (
+            prepend apiSchemas = ["PhysxRigidBodyAPI"]
+        )
+        {
+            vector3f physics:angularVelocity = (0.0060200207, 0.019194288, -0.0003828652)
+            vector3f physics:velocity = (-0.0000892455, 0.000023703064, -0.0000438866)
+            bool physxRigidBody:disableGravity = 1
+            float physxRigidBody:maxDepenetrationVelocity = 5
+            quatf xformOp:orient = (-0.0000064671003, 0.8896692, -0.45660564, 0.000036871985)
+            float3 xformOp:translate = (0.43250585, -0.13832651, 0.27441013)
+        }
+
+        over "panda_hand" (
+            prepend apiSchemas = ["PhysxRigidBodyAPI"]
+        )
+        {
+            vector3f physics:angularVelocity = (0.0060200207, 0.019194288, -0.0003828652)
+            vector3f physics:velocity = (-0.000106522115, 0.000029135126, -0.00004321058)
+            bool physxRigidBody:disableGravity = 1
+            float physxRigidBody:maxDepenetrationVelocity = 5
+            float physxRigidBody:sleepThreshold = 0
+            quatf xformOp:orient = (0.000008134535, 0.9966826, -0.08138691, 0.000036540434)
+            float3 xformOp:translate = (0.4325135, -0.1383289, 0.16741014)
+        }
+
+        over "panda_leftfinger" (
+            prepend apiSchemas = ["PhysxRigidBodyAPI"]
+        )
+        {
+            vector3f physics:angularVelocity = (0.0060200207, 0.019194288, -0.0003828652)
+            vector3f physics:velocity = (-0.00012647877, 0.000034678276, -0.00004581439)
+            bool physxRigidBody:disableGravity = 1
+            float physxRigidBody:maxDepenetrationVelocity = 5
+            quatf xformOp:orient = (0.000008123694, 0.9966826, -0.08138685, 0.00003654603)
+            float3 xformOp:translate = (0.42602834, -0.17780022, 0.10901058)
+        }
+
+        over "panda_rightfinger" (
+            prepend apiSchemas = ["PhysxRigidBodyAPI"]
+        )
+        {
+            vector3f physics:angularVelocity = (0.0060200207, 0.019194288, -0.0003828652)
+            vector3f physics:velocity = (-0.00012520207, 0.00003816515, -0.000040676576)
+            bool physxRigidBody:disableGravity = 1
+            float physxRigidBody:maxDepenetrationVelocity = 5
+            quatf xformOp:orient = (0.000008138782, 0.9966826, -0.081386894, 0.000036541835)
+            float3 xformOp:translate = (0.439007, -0.09886021, 0.10900974)
+        }
+    }
+
+    def Xform "rope"
+    {
+        def PointInstancer "rigidBodyInstancer"
+        {
+            vector3f[] angularVelocities = []
+            quath[] orientations = [(0.76709, -0.209106, -0.159302, 0.585449), (0.76709, -0.209351, -0.159424, 0.584961), (0.72998, -0.198608, -0.171753, 0.631348), (0.724121, -0.196777, -0.173462, 0.637695), (0.711914, -0.192749, -0.176514, 0.651855), (0.715332, -0.193359, -0.175293, 0.648438), (0.705078, -0.189819, -0.177734, 0.659668), (0.724121, -0.19458, -0.171875, 0.638672), (0.397461, -0.10791, -0.234985, 0.880371), (0.914062, -0.245483, -0.0835571, 0.312012), (0.709961, -0.197754, -0.181396, 0.650879), (0.859863, -0.238159, -0.121826, 0.435059), (0.857422, -0.25, 0.126099, -0.431641), (0.954102, -0.276855, 0.0314941, -0.108337), (0.952148, -0.281982, 0.0331116, -0.111755), (0.958008, -0.284424, 0.0102692, -0.0354614), (0.947754, -0.286133, -0.0406189, 0.133911), (0.95752, -0.287354, 0.00914764, -0.0307312), (0.941406, -0.287598, 0.0518188, -0.168945), (0.948242, -0.289551, 0.0386963, -0.126099), (0.95459, -0.29541, 0.0104675, -0.0345154), (0.955566, -0.294922, 0.00502396, -0.0169983), (0.95459, -0.297363, 0.00579453, -0.0193176), (0.95459, -0.297363, 0.00818634, -0.0269775), (0.953125, -0.299805, 0.013588, -0.0429993), (0.951172, -0.299805, 0.0214539, -0.0675049), (0.904297, -0.285889, 0.0957642, -0.302002)]
+            point3f[] positions = [(-0.17993678, -0.053993173, -0.00050072005), (-0.17464529, -0.034704927, -0.00050072005), (-0.17055117, -0.015138965, -0.0005000048), (-0.16784674, 0.0046804505, -0.0005003624), (-0.16569641, 0.024582457, -0.0005003624), (-0.16383545, 0.044492986, -0.000500124), (-0.16218087, 0.064433746, -0.00050083926), (-0.16026387, 0.08432869, -0.0004986935), (-0.16563068, 0.10173944, -0.00048331547), (-0.16434173, 0.115379415, -0.00050310424), (-0.15555435, 0.1314489, -0.00050072005), (-0.14877479, 0.14946795, -0.00048713016), (-0.1369219, 0.14947097, -0.0005009585), (-0.12120903, 0.139184, -0.0005002432), (-0.10170166, 0.13463502, -0.000500124), (-0.08199078, 0.13158667, -0.00049952796), (-0.06238696, 0.13362053, -0.00050072005), (-0.04280368, 0.1357569, -0.0005003624), (-0.02345211, 0.1316271, -0.00050072005), (-0.0044241934, 0.12553267, -0.00050072005), (0.015231624, 0.12219001, -0.00050083926), (0.035199832, 0.12111651, -0.00050083926), (0.055181835, 0.12035792, -0.00050083926), (0.075157635, 0.119390555, -0.00050083926), (0.09506336, 0.11792505, -0.000500124), (0.114917636, 0.11561115, -0.00050072005), (0.13278788, 0.108193964, -0.00050083926)]
+            int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            prepend rel prototypes = </World/rope/rigidBodyInstancer/capsulePrototype>
+            vector3f[] velocities = []
+            quatd xformOp:orient = (0.7042640275921617, 0, 0, 0.7099381518411776)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.5622001169498152, 0.018476447384189625, 1.0054999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Capsule "capsulePrototype" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxCollisionAPI"]
+            )
+            {
+                uniform token axis = "X"
+                double height = 0.0125
+                rel material:binding = </World/rope/rigidBodyInstancer/capsulePrototype/Looks/color_material> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+                rel material:binding:physics = </World/rope/PhysicsMaterial> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                float physics:density = 1000
+                float physxCollision:contactOffset = 0.003
+                float physxCollision:restOffset = 0
+                double radius = 0.005
+
+                def "Looks"
+                {
+                    def Material "color_material"
+                    {
+                        token outputs:surface.connect = </World/rope/rigidBodyInstancer/capsulePrototype/Looks/color_material/Shader.outputs:surface>
+
+                        def Shader "Shader"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.93, 0.42, 0.12)
+                            float inputs:metallic = 0
+                            float inputs:roughness = 0.5
+                            token outputs:surface
+                        }
+                    }
+                }
+            }
+        }
+
+        def Material "PhysicsMaterial" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 1
+        }
+
+        def PhysxPhysicsJointInstancer "jointInstancer"
+        {
+            int[] physics:body0Indices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+            rel physics:body0s = </World/rope/rigidBodyInstancer>
+            int[] physics:body1Indices = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+            rel physics:body1s = </World/rope/rigidBodyInstancer>
+            point3f[] physics:localPos0s = [(0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0), (0.01, 0, 0)]
+            point3f[] physics:localPos1s = [(-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0), (-0.01, 0, 0)]
+            quath[] physics:localRot0s = [(1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0)]
+            quath[] physics:localRot1s = [(1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0)]
+            int[] physics:protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            prepend rel physics:prototypes = </World/rope/jointInstancer/jointPrototype>
+
+            def PhysicsJoint "jointPrototype" (
+                prepend apiSchemas = ["PhysicsLimitAPI:transX", "PhysicsLimitAPI:transY", "PhysicsLimitAPI:transZ", "PhysicsLimitAPI:rotX", "PhysicsLimitAPI:rotY", "PhysicsDriveAPI:rotY", "PhysicsLimitAPI:rotZ", "PhysicsDriveAPI:rotZ"]
+            )
+            {
+                float drive:rotY:physics:damping = 0.000001
+                float drive:rotY:physics:stiffness = 0
+                uniform token drive:rotY:physics:type = "force"
+                float drive:rotZ:physics:damping = 0.000001
+                float drive:rotZ:physics:stiffness = 0
+                uniform token drive:rotZ:physics:type = "force"
+                float limit:rotX:physics:high = -1
+                float limit:rotX:physics:low = 1
+                float limit:rotY:physics:high = 110
+                float limit:rotY:physics:low = -110
+                float limit:rotZ:physics:high = 110
+                float limit:rotZ:physics:low = -110
+                float limit:transX:physics:high = -1
+                float limit:transX:physics:low = 1
+                float limit:transY:physics:high = -1
+                float limit:transY:physics:low = 1
+                float limit:transZ:physics:high = -1
+                float limit:transZ:physics:low = 1
+            }
+        }
+    }
+
+    def Xform "goal_marker"
+    {
+        def Cube "seg_000"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.45813949204472504, 0.16699284329079234, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_001"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4572926461867519, 0.16137206919816838, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_002"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.45644580032877874, 0.1557512951055444, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_003"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.45559895447080556, 0.1501305210129204, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_004"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.45475210861283244, 0.14450974692029644, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_005"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4539052627548593, 0.13888897282767243, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_006"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.45305841689688614, 0.13326819873504847, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_007"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.45221157103891296, 0.12764742464242448, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_008"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.45136472518093984, 0.1220266505498005, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_009"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4505178793229667, 0.11640587645717651, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_010"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.44967103346499354, 0.11078510236455254, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_011"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.44882418760702036, 0.10516432827192856, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_012"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.44797734174904724, 0.09954355417930458, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_013"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4471304958910741, 0.09392278008668059, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_014"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.44628365003310094, 0.0883020059940566, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_015"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.44543680417512777, 0.08268123190143263, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_016"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.44458995831715464, 0.07706045780880864, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_017"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4437431124591815, 0.07143968371618466, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_018"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.44289626660120834, 0.06581890962356068, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_019"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.44204942074323517, 0.0601981355309367, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_020"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.44120257488526204, 0.05457736143831272, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_021"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4403557290272889, 0.04895658734568873, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_022"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.43950888316931574, 0.043335813253064744, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_023"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4386620373113426, 0.03771503916044078, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_024"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.43781519145336945, 0.032094265067816805, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_025"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4369683455953963, 0.026473490975192818, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_026"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4361214997374232, 0.02085271688256883, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_027"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.43527465387945, 0.015231942789944844, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_028"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.43442780802147685, 0.009611168697320857, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_029"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4335809621635037, 0.003990394604696884, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_030"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4327341163055306, -0.0016303794879270889, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_031"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4318872704475574, -0.007251153580551076, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_032"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.43104042458958425, -0.012871927673175063, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_033"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4301935787316111, -0.01849270176579905, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_034"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.429346732873638, -0.024113475858423036, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_035"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4284998870156648, -0.029734249951047023, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_036"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.42765304115769165, -0.03535502404367101, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_037"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4268061952997185, -0.04097579813629498, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_038"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4259593494417454, -0.046596572228918956, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_039"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4251125035837722, -0.05221734632154294, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_040"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.42426565772579905, -0.057838120414166916, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_041"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.42341881186782593, -0.06345889450679089, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_042"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4225719660098528, -0.06907966859941488, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_043"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.42172512015187963, -0.07470044269203888, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_044"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.42087827429390645, -0.08032121678466288, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_045"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.42003142843593333, -0.08594199087728685, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_046"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4191845825779602, -0.09156276496991084, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_047"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.41833773671998703, -0.0971835390625348, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_048"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4174908908620139, -0.10280431315515876, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_049"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.41664404500404073, -0.10842508724778274, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_050"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4157971991460676, -0.1140458613404067, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_051"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4149503532880945, -0.11966663543303069, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_052"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4141035074301213, -0.12528740952565467, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_053"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -98.56795
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.41325666157214813, -0.13090818361827866, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_054"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -30.369354
+            float3 xformOp:scale = (0.0113729155, 0.014, 0.0006)
+            double3 xformOp:translate = (0.41471967998224535, -0.1348239833413845, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_055"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4194165083676412, -0.13635281894716494, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_056"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4250372824602652, -0.13719966480513812, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_057"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.43065805655288913, -0.13804651066311124, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_058"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.43627883064551315, -0.13889335652108442, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_059"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.44189960473813716, -0.13974020237905754, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_060"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4475203788307611, -0.14058704823703072, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_061"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.4531411529233851, -0.14143389409500384, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_062"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.45876192701600904, -0.14228073995297702, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_063"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.46438270110863306, -0.14312758581095014, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_064"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.47000347520125707, -0.1439744316689233, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_065"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.47562424929388103, -0.14482127752689644, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_066"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.481245023386505, -0.1456681233848696, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_067"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.486865797479129, -0.14651496924284274, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_068"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.492486571571753, -0.1473618151008159, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_069"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.498107345664377, -0.14820866095878904, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_070"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5037281197570009, -0.1490555068167622, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_071"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5093488938496249, -0.14990235267473534, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_072"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.514969667942249, -0.1507491985327085, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_073"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5205904420348729, -0.15159604439068164, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_074"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5262112161274969, -0.1524428902486548, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_075"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5318319902201208, -0.15328973610662794, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_076"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5374527643127448, -0.1541365819646011, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_077"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5430735384053689, -0.15498342782257424, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_078"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5486943124979928, -0.1558302736805474, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_079"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5543150865906168, -0.15667711953852054, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_080"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5599358606832407, -0.15752396539649366, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_081"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5655566347758647, -0.15837081125446684, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_082"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5711774088684887, -0.15921765711243996, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_083"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5767981829611127, -0.16006450297041314, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_084"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5824189570537367, -0.16091134882838626, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_085"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5880397311463607, -0.16175819468635944, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_086"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5936605052389846, -0.16260504054433256, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_087"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.5992812793316087, -0.16345188640230573, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_088"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.6049020534242326, -0.16429873226027886, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_089"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.6105228275168566, -0.16514557811825203, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_090"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.6161436016094806, -0.16599242397622516, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_091"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.6217643757021045, -0.16683926983419833, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_092"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.6273851497947286, -0.16768611569217146, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_093"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.6330059238873526, -0.16853296155014463, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "seg_094"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.75, 0.25)] (
+                interpolation = "constant"
+            )
+            double size = 1
+            float xformOp:rotateZ = -8.567945
+            float3 xformOp:scale = (0.01268421, 0.014, 0.0006)
+            double3 xformOp:translate = (0.6386266979799765, -0.16937980740811776, 1.0012999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+    }
+}
+

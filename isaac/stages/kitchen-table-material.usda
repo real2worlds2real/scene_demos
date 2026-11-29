@@ -1,0 +1,121 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @./cucumber-final.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "table"
+    {
+        double3 xformOp:translate = (-3.07, 0.7, 0)
+    }
+
+    over "Franka"
+    {
+        double3 xformOp:translate = (-3.27, 0.7, 1)
+    }
+
+    over "board"
+    {
+        double3 xformOp:translate = (-2.8099986803531647, 0.6999992022203514, 1.0193153619766235)
+    }
+
+    over "knife_rack_1"
+    {
+        double3 xformOp:translate = (-2.9699998092651367, 0.3400002241134643, 1.0093971490859985)
+    }
+
+    over "knife_rack_2"
+    {
+        double3 xformOp:translate = (-2.9699999582767487, 1.060000491142273, 1.009397268295288)
+    }
+
+    over "knife"
+    {
+        double3 xformOp:translate = (-3.0559345972537995, 1.0585396111011505, 1.073397159576416)
+    }
+
+    over "cucumber"
+    {
+        double3 xformOp:translate = (-4.0700000119209285, 0.6999999998835846, 30)
+    }
+
+    over "cut"
+    {
+        over "cucumber"
+        {
+            over "piece_1"
+            {
+                double3 xformOp:translate = (-2.8195924651622772, 0.7779386609792709, 1.0480742454528809)
+            }
+
+            over "piece_2"
+            {
+                double3 xformOp:translate = (-2.782012302875519, 0.6765381012111902, 1.0485068559646606)
+            }
+        }
+    }
+
+    over "Lights"
+    {
+        over "key"
+        {
+            double3 xformOp:translate = (-2.92, 0.6, 2.35)
+        }
+    }
+
+    over "Room"
+    {
+        over "Room"
+        {
+            over "Visual"
+            {
+                over "_materials"
+                {
+                    over "Plane_004_00031_0_PBR"
+                    {
+                        over "Principled_BSDF"
+                        {
+                            float inputs:roughness = 0.66
+                            float inputs:roughness.connect = None
+                        }
+                    }
+
+                    over "Plane_005_00032_0_PBR"
+                    {
+                        over "Principled_BSDF"
+                        {
+                            float inputs:roughness = 0.66
+                            float inputs:roughness.connect = None
+                        }
+                    }
+
+                    over "Plane_008_00035_0_PBR"
+                    {
+                        over "Principled_BSDF"
+                        {
+                            float inputs:roughness = 0.66
+                            float inputs:roughness.connect = None
+                        }
+                    }
+
+                    over "Plane_031_00055_0_PBR"
+                    {
+                        over "Principled_BSDF"
+                        {
+                            float inputs:metallic = 0
+                            float inputs:roughness = 0.52
+                            float inputs:roughness.connect = None
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

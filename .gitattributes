@@ -1,0 +1,6 @@
+# Keep the source bytes exactly as supplied.
+isaac/** -text
+simulation/** -text
+blender/** -text
+*.mp4 binary
+*.jpg binary

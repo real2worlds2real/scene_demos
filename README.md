@@ -1,0 +1,230 @@
+# Scene Demos
+
+Six robot manipulation demonstrations from [Real2Worlds2Real](https://github.com/real2worlds2real/real2worlds2real), each paired with the source code that produced it.
+
+All six are simulation demonstrations with a Franka arm. They are not real-robot results.
+
+| # | Video (click to play) | Demo | Code | Physics |
+| --- | --- | --- | --- | --- |
+| 1 | [![Cucumber cutting](videos/posters/01-cucumber-cutting.jpg)](videos/01-cucumber-cutting.mp4) | **Cucumber Cutting and Knife Placement** | [`isaac/cut/`](isaac/cut) | CPU PhysX (TGS) + runtime mesh slicing |
+| 2 | [![Sand shaping](videos/posters/02-sand-scraping.jpg)](videos/02-sand-scraping.mp4) | **Robotic Sand Shaping** | [`isaac/sand/`](isaac/sand), [`isaac/sand_replay/`](isaac/sand_replay) | PhysX PBD particles |
+| 3 | [![Rope shaping](videos/posters/03-rope-shaping.jpg)](videos/03-rope-shaping.mp4) | **Robotic Rope Shaping** | [`isaac/rope/`](isaac/rope) | CPU PhysX (TGS), 27-link capsule chain |
+| 4 | [![Honey pouring](videos/posters/04-honey-pour.jpg)](videos/04-honey-pour.mp4) | **Viscous Honey Pouring** | [`simulation/honey/`](simulation/honey) | Newton 1.7 implicit MPM |
+| 5 | [![Cup fracture](videos/posters/05-cup-fracture.jpg)](videos/05-cup-fracture.mp4) | **Cup Lifting and Impact Fracture** | [`simulation/cup/`](simulation/cup) | CPU PhysX, impact-triggered prefracture |
+| 6 | [![Record player](videos/posters/06-turntable-operation.jpg)](videos/06-turntable-operation.mp4) | **Record-Player Cover Operation** | [`simulation/turntable/`](simulation/turntable) | CPU PhysX (TGS), hinges + platter motor |
+
+## What is here, and what is not
+
+**Included**
+
+- `videos/`: the six demo videos (1280×720, about 20 s each) and one poster frame per video. Checksums are in [`SHA256SUMS`](SHA256SUMS).
+- `isaac/`, `simulation/`, `blender/`: the demo source code and the text USD stages, byte-identical to the authors' source snapshot.
+
+**Not included**
+
+The binary assets the scripts load are not in this repository, so the commands below do not run from a fresh clone:
+
+| Missing path | Contents | Needed by |
+| --- | --- | --- |
+| `isaac/assets/` | Franka and Franka-with-scraper USDs, the cutting props (cucumber, knife, board, table, knife racks), and the three furnished rooms | demos 1, 2, 3 |
+| `isaac/stages/sand-look/`, `isaac/stages/kitchen-full-floor-textures/` | textures referenced by the stages | demos 1, 2 |
+| `isaac/sand_replay/recording/` | `scene.usda`, `motion.npz`, `density.npy` | demo 2 (final replay) |
+| `blender/scenes/` | `coffee-bar.blend`, `ceramics-studio.blend`, `cup-fragments.blend`, `listening-booth.blend` | demos 4, 5, 6 |
+| `blender/cache/` | recorded motion and surface caches for honey, cup and turntable | demos 4, 5, 6 |
+
+The commands are the ones recorded with the source snapshot. The simulations and renders were not rerun when this repository was assembled.
+
+## Environments
+
+Each demo names the environment it needs. Install them separately.
+
+| Environment | Used for |
+| --- | --- |
+| NVIDIA Isaac Sim 5.1 (standalone Python) | demos 1, 2, 3, 6; robot-motion recording for demo 4 |
+| Isaac Sim 5.1 + Isaac Lab 2.3 | demo 5 impact solve |
+| Newton 1.7 with Warp, NumPy, SciPy | demo 4 material solve |
+| Blender 4.5 LTS (Cycles) | final rendering of demos 4, 5, 6 |
+| FFmpeg | encoding frame sequences to video |
+
+Exact patch versions and the bundled PhysX SDK version were not recorded.
+
+Run every command from the repository root. In Isaac Sim commands, `python` means Isaac Sim's own Python (`python.sh` / `python.bat`).
+
+---
+
+## 1. Cucumber Cutting and Knife Placement
+
+**Video:** [`videos/01-cucumber-cutting.mp4`](videos/01-cucumber-cutting.mp4)
+
+A Franka takes a chef's knife from a rack, cuts a cucumber on a chopping board, pushes the pieces apart, and returns the knife to a second rack, in a furnished kitchen.
+
+| File | Role |
+| --- | --- |
+| [`isaac/cut/run_cut.py`](isaac/cut/run_cut.py) | entry point: scene, task (grasp → cut → place → verify), recording |
+| [`isaac/cut/cutting.py`](isaac/cut/cutting.py) | `Cutter`: blade-vs-hull detection each physics step, the cut, pieces as rigid bodies |
+| [`isaac/cut/core/`](isaac/cut/core) | mesh slicing with caps (`slicer.py`, `mesh.py`, `lineage.py`), blade geometry (`blade.py`), USD read/write (`usd_io.py`) |
+| [`isaac/common/`](isaac/common) | shared Franka controller, simulation wrapper, recorder |
+| [`isaac/stages/kitchen.usda`](isaac/stages/kitchen.usda) | editable scene (with `kitchen-window.usda`, `kitchen-table-material.usda`, `cucumber-initial.usda`, `cucumber-final.usda`) |
+
+```sh
+python isaac/cut/run_cut.py --room --gpu 0 --out renders/cucumber
+```
+
+Writes `demo.mp4`, `final.png` and `report.json`. The source counts the run as a success when the cucumber is in at least two pieces, the knife rests within 2 cm and 15° of the second rack slot, and the hand has withdrawn at least 20 cm.
+
+Physics runs at 120 Hz with 60 Hz control. The cut is explicit mesh slicing and capping along the blade plane, followed by rigid-body simulation of the pieces. It is not a material-damage model.
+
+**Authors:** Haoran Lu, Jinzhong Gu, Jiakai Chen, Xinyi Cao, Yan Shen, Hangke Sui, Ruihai Wu
+
+## 2. Robotic Sand Shaping
+
+**Video:** [`videos/02-sand-scraping.mp4`](videos/02-sand-scraping.mp4)
+
+A Franka with a flat scraper shapes a sand bed on a desk in a furnished study.
+
+There are two separate entry points. The video shows the second one.
+
+| File | Role |
+| --- | --- |
+| [`isaac/sand/run_sand.py`](isaac/sand/run_sand.py) | native task: carve a target letter with straight strokes, inspect, repair |
+| [`isaac/sand/scene.py`](isaac/sand/scene.py), [`sand_bed.py`](isaac/sand/sand_bed.py), [`skill.py`](isaac/sand/skill.py), [`sand_shape.py`](isaac/sand/sand_shape.py) | tray and particle bed, scraping skill, target strokes |
+| [`isaac/sand_replay/replay.py`](isaac/sand_replay/replay.py) | final two-stroke presentation: replays recorded motion over a sand surface rebuilt from saved density |
+| [`isaac/sand_replay/two_pass.py`](isaac/sand_replay/two_pass.py), [`sand_bed_surface.py`](isaac/sand_replay/sand_bed_surface.py) | stroke timing and surface reconstruction for the replay |
+| [`isaac/stages/study.usda`](isaac/stages/study.usda) | editable scene |
+
+```sh
+# Native particle simulation
+python isaac/sand/run_sand.py --letter L --room --gpu 0 --out renders/sand_resim
+
+# Rerender the two-stroke replay shown in the video (no new particle solve)
+python isaac/sand_replay/replay.py isaac/sand_replay/recording renders/sand \
+  --density isaac/sand_replay/recording/density.npy --gpu 0 --width 1280 \
+  --samples 6 --output-frames 0-479 --camera isaac/example-camera.json
+```
+
+The native task writes `demo.mp4`, `final.png` and `report.json`, and passes on hard Dice ≥ 0.70 against the target with no stroke retaining more than 35% of its sand. The replay writes numbered PNG frames and has no task-success check. A fresh native run is not guaranteed to reproduce the edited sequence in the video.
+
+**Authors:** Haoran Lu, Jinzhong Gu, Jiakai Chen, Xinyi Cao, Yan Shen, Hangke Sui, Ruihai Wu
+
+## 3. Robotic Rope Shaping
+
+**Video:** [`videos/03-rope-shaping.mp4`](videos/03-rope-shaping.mp4)
+
+A Franka reshapes a rope into a target letter by repeated pick-and-place on a table in a furnished living room.
+
+| File | Role |
+| --- | --- |
+| [`isaac/rope/run_rope.py`](isaac/rope/run_rope.py) | entry point |
+| [`isaac/rope/scene.py`](isaac/rope/scene.py) | the rope (27 capsule links joined by D6 constraints), target marker |
+| [`isaac/rope/planner.py`](isaac/rope/planner.py), [`rope_shape.py`](isaac/rope/rope_shape.py) | NumPy planner: candidate grasps and placements on a simplified chain-drag model, replanned after each action |
+| [`isaac/rope/skill.py`](isaac/rope/skill.py) | pick-and-place execution through differential IK |
+| [`isaac/common/letters.py`](isaac/common/letters.py) | letter strokes |
+| [`isaac/stages/living-room.usda`](isaac/stages/living-room.usda), [`rope-initial.usda`](isaac/stages/rope-initial.usda) | editable scene and an initial rope stage |
+
+```sh
+python isaac/rope/run_rope.py --letter L --room --gpu 0 --out renders/rope
+```
+
+Writes `demo.mp4`, `final.png` and `report.json`. Success requires the released rope to settle within 3 cm of the tabletop and match the letter within a 2 cm shape cost. Letters: L, V, U, C, N, Z, S, W.
+
+**Authors:** Shutian Zheng, Jinzhong Gu, Jiakai Chen, Xinyi Cao, Yan Shen, Hangke Sui, Ruihai Wu
+
+## 4. Viscous Honey Pouring
+
+**Video:** [`videos/04-honey-pour.mp4`](videos/04-honey-pour.mp4)
+
+A Franka tilts a honey-filled vessel over a dish in a coffee-bar scene.
+
+| File | Role |
+| --- | --- |
+| [`simulation/honey/simulate_metered.py`](simulation/honey/simulate_metered.py) | Newton implicit-MPM solve with a metered moving spout |
+| [`simulation/honey/simulate_honey.py`](simulation/honey/simulate_honey.py) | finite-volume variant with a moving pour vessel |
+| [`simulation/honey/record_franka.py`](simulation/honey/record_franka.py), [`pour_plan.py`](simulation/honey/pour_plan.py), [`geometry.py`](simulation/honey/geometry.py) | robot and vessel trajectory, recorded in Isaac Sim |
+| [`simulation/honey/franka-motion-slow.json`](simulation/honey/franka-motion-slow.json) | the recorded robot trajectory |
+| [`simulation/honey/stitch_honey_surface.py`](simulation/honey/stitch_honey_surface.py), [`viscous_spoon.py`](simulation/honey/viscous_spoon.py) | liquid-surface preparation for rendering |
+| [`blender/render_operation.py`](blender/render_operation.py) (`-- honey`) | final Cycles render from the cached motion and surfaces |
+
+```sh
+# New material solve (Newton environment); choose an output folder that does not exist yet
+python simulation/honey/simulate_metered.py renders/honey-metered-new \
+  --robot simulation/honey/franka-motion-slow.json
+
+# Record a robot trajectory (Isaac Sim)
+python simulation/honey/record_franka.py --gpu 0 --slow --low --output renders/honey-franka-new.json
+
+# Rerender the cached presentation (Blender)
+blender -b --python-exit-code 1 -P blender/render_operation.py -- honey \
+  --gpu --frames 0-479 --output renders/honey
+```
+
+The solve writes per-frame NPZ data and a diagnostic report with deposition and spill figures. There is no single pass/fail threshold. The surface in the video combines the simulated downstream material with reconstructed inlet-side liquid and film.
+
+**Authors:** Shutian Zheng, Jinzhong Gu, Jiakai Chen, Xinyi Cao, Yan Shen, Hangke Sui, Ruihai Wu
+
+## 5. Cup Lifting and Impact Fracture
+
+**Video:** [`videos/05-cup-fracture.mp4`](videos/05-cup-fracture.mp4)
+
+A Franka lifts and releases a porcelain cup in a ceramics studio; the cup breaks on impact.
+
+| File | Role |
+| --- | --- |
+| [`simulation/cup/simulate_physx_fracture.py`](simulation/cup/simulate_physx_fracture.py) | native PhysX free fall and impact; a contact-impulse threshold swaps the intact cup for 36 precomputed fragments |
+| [`simulation/cup/fracture_math.py`](simulation/cup/fracture_math.py) | handoff and validation maths |
+| [`simulation/cup/isaac_physx_compat.py`](simulation/cup/isaac_physx_compat.py) | Isaac Sim / Isaac Lab runtime wrapper |
+| [`blender/render_operation.py`](blender/render_operation.py) (`-- cup`) | final Cycles render from the cached fragment states and robot motion |
+
+```sh
+# Copy blender/cache/cup into a NEW working directory first, then (Isaac Sim + Isaac Lab):
+python simulation/cup/simulate_physx_fracture.py work/cup-fracture-new --headless --frames 192
+
+# Rerender the cached presentation (Blender)
+blender -b --python-exit-code 1 -P blender/render_operation.py -- cup \
+  --gpu --frames 0-479 --output renders/cup
+```
+
+The solver writes `initial_physics.usdc`, `fracture_motion.npz` and `fracture_validation.json`. It covers the fall and the fragments, not the robot grasp: the lifting sequence in the video is replayed from saved robot motion. This is impact-triggered prefracture, not crack propagation.
+
+**Authors:** Shutian Zheng, Jinzhong Gu, Jiakai Chen, Xinyi Cao, Yan Shen, Hangke Sui, Ruihai Wu
+
+## 6. Record-Player Cover Operation
+
+**Video:** [`videos/06-turntable-operation.mp4`](videos/06-turntable-operation.mp4)
+
+A Franka opens a record player's dust cover, holds it while the platter spins, closes it, releases and retreats, in a listening-booth scene.
+
+| File | Role |
+| --- | --- |
+| [`simulation/turntable/sim_turntable.py`](simulation/turntable/sim_turntable.py) | native PhysX solve: hinged cover, motor-driven platter, releasable fixed grasp constraint |
+| [`simulation/turntable/turntable_spec.py`](simulation/turntable/turntable_spec.py) | hinge, mass, limits, target angle, timing, geometry |
+| [`isaac/common/franka.py`](isaac/common/franka.py) | shared Franka controller |
+| [`isaac/stages/turntable-physics.usda`](isaac/stages/turntable-physics.usda) | physical asset |
+| [`blender/render_operation.py`](blender/render_operation.py) (`-- vinyl`) | final Cycles render from the cached mechanism and robot motion |
+
+```sh
+# Recompute mechanism and robot motion (Isaac Sim)
+python simulation/turntable/sim_turntable.py --gpu 0 --output renders/turntable-native-new
+
+# Rerender the cached presentation (Blender)
+blender -b --python-exit-code 1 -P blender/render_operation.py -- vinyl \
+  --gpu --frames 0-479 --output renders/vinyl
+```
+
+The solver writes `turntable-physics.usda`, `motion.json` and `evidence.json`. Its checks: cover opens beyond 64°, closes to within 2°, hinge-origin error under 5 mm, and platter speed within 2 RPM of 33⅓ RPM. `--hinge-only` tests the mechanism without the robot grasp.
+
+**Authors:** Shutian Zheng, Jinzhong Gu, Jiakai Chen, Xinyi Cao, Yan Shen, Hangke Sui, Ruihai Wu
+
+---
+
+## Shared code
+
+| Path | Used by |
+| --- | --- |
+| [`isaac/common/`](isaac/common) (`sim.py`, `franka.py`, `recorder.py`, `camera_track.py`, `letters.py`) | demos 1, 2, 3, 6, and the robot recording for demo 4 |
+| [`blender/render_operation.py`](blender/render_operation.py) with [`bake_set.py`](blender/bake_set.py), [`render_orbit.py`](blender/render_orbit.py), [`film_model_helpers.py`](blender/film_model_helpers.py), [`orbit-cameras.json`](blender/orbit-cameras.json) | demos 4, 5, 6 |
+| [`isaac/example-camera.json`](isaac/example-camera.json), [`blender/example-camera.json`](blender/example-camera.json) | camera keyframe examples for `--camera` |
+| [`isaac/render_orbit.py`](isaac/render_orbit.py) | room fly-through renderer; not used by any of the six videos |
+
+## Attribution
+
+The letter strokes, the rope shape and planning geometry, and the sand stroke timeline are NumPy ports from the astraharness Newton demos (Apache-2.0), as noted in the headers of [`isaac/common/letters.py`](isaac/common/letters.py), [`isaac/rope/rope_shape.py`](isaac/rope/rope_shape.py) and [`isaac/sand/sand_shape.py`](isaac/sand/sand_shape.py).
