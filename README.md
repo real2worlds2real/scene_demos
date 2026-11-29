@@ -26,24 +26,26 @@ All six are simulation demonstrations with a Franka arm. They are not real-robot
 | 5 | [Cup Lifting and Impact Fracture](#5-cup-lifting-and-impact-fracture) | [`simulation/cup/`](simulation/cup) | CPU PhysX, impact-triggered prefracture | [`videos/05-cup-fracture.mp4`](videos/05-cup-fracture.mp4) |
 | 6 | [Record-Player Cover Operation](#6-record-player-cover-operation) | [`simulation/turntable/`](simulation/turntable) | CPU PhysX (TGS), hinges + platter motor | [`videos/06-turntable-operation.mp4`](videos/06-turntable-operation.mp4) |
 
-## What is here, and what is not
+## Code, Videos, and Assets
 
-**Included**
+| Directory | Contents |
+| --- | --- |
+| [`videos/`](videos) | Six demonstration videos; file checksums are in [`SHA256SUMS`](SHA256SUMS). |
+| [`isaac/`](isaac) | Cutting, sand and rope tasks, shared robot utilities, text USD stages, and the sand presentation replay. |
+| [`simulation/`](simulation) | Honey, cup-fracture and turntable simulation and recording code. |
+| [`blender/`](blender) | Rendering and scene-preparation scripts for the cached presentations. |
 
-- `videos/`: the six demo videos (1280×720, about 20 s each). Checksums are in [`SHA256SUMS`](SHA256SUMS). The players on this page stream the same files.
-- `isaac/`, `simulation/`, `blender/`: the demo source code and the text USD stages, byte-identical to the authors' source snapshot.
+### Asset Setup
 
-**Runtime assets and caches**
+Models, textures, editable scenes and recorded motion/simulation caches are available in the [runtime asset Release](https://github.com/real2worlds2real/scene_demos/releases/tag/scene-assets-2026-11-29). From the repository root, use Python 3.11 or later to download and restore both asset packages:
 
-The original two-part asset backup is restored in this repository's [scene-assets-2026-11-29 Release](https://github.com/real2worlds2real/scene_demos/releases/tag/scene-assets-2026-11-29). Both ZIPs are required. They supply the models, textures, editable scenes and recorded inputs previously missing from a fresh clone.
-
-```sh
+```bash
 python tools/restore_assets.py --download
 ```
 
-See [RECOVERY.md](RECOVERY.md) for the exact recovered paths, manual-download option, archive hashes and source provenance. The helper restores 1,692 runtime files without replacing the 60 existing source/configuration files. Runtime assets are Release attachments rather than large Git-history files.
+Both ZIPs are required. The helper verifies their SHA-256 checksums and restores the files into the paths expected by the scripts. It preserves the tracked source files and refuses to overwrite a different existing file. For manual downloads and the complete file inventory, see [RECOVERY.md](RECOVERY.md).
 
-Third-party software and asset notices remain applicable; no blanket license is added by this restoration. Simulations and renders were not rerun when the backup was recovered. Install the environments below separately.
+Install the runtime environments below separately. The source and assets retain their original notices and applicable third-party terms. File integrity has been checked; the simulations and renders have not been rerun as part of this recovery.
 
 ## Environments
 
