@@ -1,6 +1,6 @@
 # Scene Demos
 
-Six robot manipulation demonstrations from [Real2Worlds2Real](https://github.com/real2worlds2real/real2worlds2real), each paired with the source code that produced it.
+Six robot manipulation demonstrations from [Real2Worlds2Real](https://github.com/real2worlds2real/real2worlds2real), each paired with the recovered source code and runtime inputs for the corresponding task.
 
 All six are simulation demonstrations with a Franka arm. They are not real-robot results.
 
@@ -33,19 +33,17 @@ All six are simulation demonstrations with a Franka arm. They are not real-robot
 - `videos/`: the six demo videos (1280×720, about 20 s each). Checksums are in [`SHA256SUMS`](SHA256SUMS). The players on this page stream the same files.
 - `isaac/`, `simulation/`, `blender/`: the demo source code and the text USD stages, byte-identical to the authors' source snapshot.
 
-**Not included**
+**Runtime assets and caches**
 
-The binary assets the scripts load are not in this repository, so the commands below do not run from a fresh clone:
+The original two-part asset backup is restored in this repository's [scene-assets-2026-11-29 Release](https://github.com/real2worlds2real/scene_demos/releases/tag/scene-assets-2026-11-29). Both ZIPs are required. They supply the models, textures, editable scenes and recorded inputs previously missing from a fresh clone.
 
-| Missing path | Contents | Needed by |
-| --- | --- | --- |
-| `isaac/assets/` | Franka and Franka-with-scraper USDs, the cutting props (cucumber, knife, board, table, knife racks), and the three furnished rooms | demos 1, 2, 3 |
-| `isaac/stages/sand-look/`, `isaac/stages/kitchen-full-floor-textures/` | textures referenced by the stages | demos 1, 2 |
-| `isaac/sand_replay/recording/` | `scene.usda`, `motion.npz`, `density.npy` | demo 2 (final replay) |
-| `blender/scenes/` | `coffee-bar.blend`, `ceramics-studio.blend`, `cup-fragments.blend`, `listening-booth.blend` | demos 4, 5, 6 |
-| `blender/cache/` | recorded motion and surface caches for honey, cup and turntable | demos 4, 5, 6 |
+```sh
+python tools/restore_assets.py --download
+```
 
-The commands are the ones recorded with the source snapshot. The simulations and renders were not rerun when this repository was assembled.
+See [RECOVERY.md](RECOVERY.md) for the exact recovered paths, manual-download option, archive hashes and source provenance. The helper restores 1,692 runtime files without replacing the 60 existing source/configuration files. Runtime assets are Release attachments rather than large Git-history files.
+
+Third-party software and asset notices remain applicable; no blanket license is added by this restoration. Simulations and renders were not rerun when the backup was recovered. Install the environments below separately.
 
 ## Environments
 

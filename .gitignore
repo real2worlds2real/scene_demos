@@ -2,3 +2,15 @@ __pycache__/
 *.pyc
 renders/
 work/
+
+# Restored runtime inputs are distributed as verified Release archives.
+.downloads/
+*.restoring
+isaac/assets/
+isaac/stages/sand-look/
+isaac/stages/kitchen-full-floor-textures/
+isaac/sand_replay/recording/
+blender/scenes/
+blender/cache/
+isaac/stages/study-look/
+isaac/stages/cup-fracture-physics.usdc

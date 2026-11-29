@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "recovered_source_revision": "34fc5294b279e1f874b8c9b36e10e3fc9c226058",
+  "original_source_prefix": "experiments/scene_demos/SceneOperationAssets/",
+  "source_files": [
+    {
+      "file": "blender/bake_set.py",
+      "git_blob_sha1": "3b022c68320f2371d9e5c9bf5a19452a57785dbe",
+      "sha256": "0634ce456ce7f8455701efccf51acf0c75a2ceb7b11821d5bc722aec7c13f93d",
+      "bytes": 4660
+    },
+    {
+      "file": "blender/example-camera.json",
+      "git_blob_sha1": "ca9332cf991a7cc8224810cb628621753be437ae",
+      "sha256": "cda4711ba1dd4c8fb24d38a36bd25c1b03673789c17916e9132f3803f7e2ae01",
+      "bytes": 331
+    },
+    {
+      "file": "blender/film_model_helpers.py",
+      "git_blob_sha1": "01dd1c6cd013ff5e6de1a4911c49750992fdb498",
+      "sha256": "2c6778f783f693b9161be83a92e587f8f2ea44d64bf2a7fdc4c575a4010acd52",
+      "bytes": 3275
+    },
+    {
+      "file": "blender/orbit-cameras.json",
+      "git_blob_sha1": "76b02b0f5aa3aae91fd3eeed64f0fb503133f576",
+      "sha256": "0bd4842718d9c48767741350167ef3e1611b5f9536045ea25f2fda6b6cd92021",
+      "bytes": 102691
+    },
+    {
+      "file": "blender/render_operation.py",
+      "git_blob_sha1": "56fdcaeaadbf4d40652f14d13ae1001c3cf93fe2",
+      "sha256": "943bc1c9292c282bd696a778a74774681b9d079df68553719680104e8fece5ee",
+      "bytes": 12091
+    },
+    {
+      "file": "blender/render_orbit.py",
+      "git_blob_sha1": "b92be1d4fd319d0f294e7e7633f735a613ca8cba",
+      "sha256": "5408082841d64aecc59aa74f300757dc44695f0e8fc2906d67be99780bc0bbbc",
+      "bytes": 10273
+    },
+    {
+      "file": "isaac/common/__init__.py",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "isaac/common/camera_track.py",
+      "git_blob_sha1": "08a2de227f3ab59d5b3459d2fa895eea619db861",
+      "sha256": "228ac1854e3e85ee5dcaddbf88dc717cc8af1c48f2a901e7c95bf0c723ab600e",
+      "bytes": 1173
+    },
+    {
+      "file": "isaac/common/franka.py",
+      "git_blob_sha1": "6a574542e404f4994b19955b791b26de47d0a6ba",
+      "sha256": "15283d700dd8efa061ac9063cd22ccee2264db47a90db5a96b4f2e76d1d86a8d",
+      "bytes": 8348
+    },
+    {
+      "file": "isaac/common/letters.py",
+      "git_blob_sha1": "3342531f125ddf720684c0c8c6d400a78b2eb026",
+      "sha256": "e1740629c01656e163c0b6f5e1eddb36a657dc4b7b2a9e041d5d29a5337f8ac2",
+      "bytes": 5660
+    },
+    {
+      "file": "isaac/common/recorder.py",
+      "git_blob_sha1": "99d38f17f4a01c684a75a3eb9cbede80839a7507",
+      "sha256": "bb56e20786930312caf1deade8c1aeee8873467f191ab872988f98652473038f",
+      "bytes": 7474
+    },
+    {
+      "file": "isaac/common/sim.py",
+      "git_blob_sha1": "9fe5b2174f8c8a08b257173fc060ede3ca92e1b8",
+      "sha256": "351b94b1e96f0d93c61e16e3eb8f14e838be4b3a118c1514196f6f9a990880c6",
+      "bytes": 14181
+    },
+    {
+      "file": "isaac/cut/__init__.py",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "isaac/cut/core/__init__.py",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "isaac/cut/core/blade.py",
+      "git_blob_sha1": "939330be7cc0d7b6ac129889de78bc83c0a2b01e",
+      "sha256": "25d6baa85eb2fdad481916a0927c00596ad2924794acac11d7747289e122f7a3",
+      "bytes": 7869
+    },
+    {
+      "file": "isaac/cut/core/lineage.py",
+      "git_blob_sha1": "53bb773cc67022bc955cd5c47cc9cea6fdbc9d35",
+      "sha256": "60da9573052656648f4cf246461231f7a91aa13fb1a8a128cb10589b8b4e2679",
+      "bytes": 3451
+    },
+    {
+      "file": "isaac/cut/core/mesh.py",
+      "git_blob_sha1": "8a4e9b47c25efc6973195178e3d0a0bb48dfcec5",
+      "sha256": "c3d52da5f956cad0a609cc8295355e598ed8f62b847e9df01633126fd24bb2ed",
+      "bytes": 11676
+    },
+    {
+      "file": "isaac/cut/core/slicer.py",
+      "git_blob_sha1": "b47db27340afb4bd0d043ee4520b5e8e490b9639",
+      "sha256": "1e9b8f0361d79fe239587c839051ae790ec692501011bb96baa355dd4e47f256",
+      "bytes": 13865
+    },
+    {
+      "file": "isaac/cut/core/usd_io.py",
+      "git_blob_sha1": "3f03b1163c9cc699a19f925514a6af285e3c02ac",
+      "sha256": "4d4883ef5fca6e06559d7be30580586d60f795c5ff124b483083c7e2b5e2bbfb",
+      "bytes": 26092
+    },
+    {
+      "file": "isaac/cut/cutting.py",
+      "git_blob_sha1": "3baf5d345317e2e31dfa55d4cddffcd660d0d68f",
+      "sha256": "35eeb4b0a1ea6a97e57ad74ec14604a83f4e778ec0d0d81e85994f3f5e35b6b1",
+      "bytes": 15448
+    },
+    {
+      "file": "isaac/cut/run_cut.py",
+      "git_blob_sha1": "972da9bd430ebaaf1faf0c6183e2aa3865b77399",
+      "sha256": "8716c2c1b87ab4d65c062d5726baf0e78a075ce6b70f7633095c933453342ab2",
+      "bytes": 21530
+    },
+    {
+      "file": "isaac/example-camera.json",
+      "git_blob_sha1": "7d6ba66b1c9512922927c4a97fb71b7fcb60fec6",
+      "sha256": "773639bbad4fd6af5f2ff149d22bc91c9040bbf1fb7bad963e8746fffb342ec0",
+      "bytes": 328
+    },
+    {
+      "file": "isaac/render_orbit.py",
+      "git_blob_sha1": "8231eff095d50f906f22d3d1d42a2a0b9be10cbf",
+      "sha256": "3f6ee06effa5d5de3fd43a1480e9cd9374d5a05dda908dc65b04b50551c605b6",
+      "bytes": 7841
+    },
+    {
+      "file": "isaac/rope/__init__.py",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "isaac/rope/planner.py",
+      "git_blob_sha1": "301263e36d9abfbc54ead2e712467f2f55f28809",
+      "sha256": "9e59c498371845c3e8ed1ca5cf28cf51e3874c354a2192b7daeb94c663b20b70",
+      "bytes": 5351
+    },
+    {
+      "file": "isaac/rope/rope_shape.py",
+      "git_blob_sha1": "1b9c9150c496bfc506a8b037f0ac2f38642e9470",
+      "sha256": "f0cbfaab4f4cf4af5ec401c20cb3ec8eed7b17159afb6efe5e2224b6279cdb4c",
+      "bytes": 12993
+    },
+    {
+      "file": "isaac/rope/run_rope.py",
+      "git_blob_sha1": "e85c714a27bba52ec4b8856466ee0d2cf1ba8965",
+      "sha256": "1120f5ef38885ed318a0cd3e5cdba926bd086cb9731a1a30029f8a57ea8fefde",
+      "bytes": 10613
+    },
+    {
+      "file": "isaac/rope/scene.py",
+      "git_blob_sha1": "01c48245ba4c6eb4bc98b733fb92591f1e1c8a83",
+      "sha256": "6330be0eeec33f1bbb0f7f86df9ac353768c401f3aa3cc342b2659f69398297c",
+      "bytes": 9661
+    },
+    {
+      "file": "isaac/rope/skill.py",
+      "git_blob_sha1": "935778cab35c20da489b2a3f931d4b4623cc3e75",
+      "sha256": "e35352d60f219fc24f2904f1d31fe880af2eb9d3cff3a983e12d494dfb13fe4e",
+      "bytes": 17855
+    },
+    {
+      "file": "isaac/sand/__init__.py",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "isaac/sand/run_sand.py",
+      "git_blob_sha1": "a0df7b59a185bcf9be5b0df6b91ae44bdcec7fc6",
+      "sha256": "1a05efe78bb8162889fcfbbf88f90c5cc3f8c81b620a99fbdb78fdd1065e55b6",
+      "bytes": 10312
+    },
+    {
+      "file": "isaac/sand/sand_bed.py",
+      "git_blob_sha1": "9ae73fe9ea49b2b44361f760de9f8d8a8e0da198",
+      "sha256": "b73f30c3df283d2b8abb5186c5792df21b53fe3d527a1297c2efbdbc929a650c",
+      "bytes": 17076
+    },
+    {
+      "file": "isaac/sand/sand_shape.py",
+      "git_blob_sha1": "ccfa99230f4781e260c0e2dd6319ca0c5b0622bd",
+      "sha256": "43f58cbab12ae65073683d3b162b1b186bc65c17223e09e41e67c4a6f0357e57",
+      "bytes": 13237
+    },
+    {
+      "file": "isaac/sand/scene.py",
+      "git_blob_sha1": "a383308c5f33ac88719c7ae1881900f9f79cc2f3",
+      "sha256": "fde040e87be2b3089445390a7c517a0cefc1a761ea2354704791e405f1893674",
+      "bytes": 8437
+    },
+    {
+      "file": "isaac/sand/skill.py",
+      "git_blob_sha1": "2c863952525ed80cc02d5a10d18e12e22955c649",
+      "sha256": "525f51f00f6282b523771430dbfdba14443602e5b721203400432362fa0c3259",
+      "bytes": 15107
+    },
+    {
+      "file": "isaac/sand_replay/replay.py",
+      "git_blob_sha1": "849783642df603f9123f89643987168c929c7330",
+      "sha256": "3e36f2f03854a4f5dda6c74f334bd94587867ad491e54ddd4f39f2f19bbe1e7c",
+      "bytes": 11655
+    },
+    {
+      "file": "isaac/sand_replay/sand_bed_surface.py",
+      "git_blob_sha1": "68edc92ea212c9b66974e0aaab50850f32ac9ddf",
+      "sha256": "489b1e3b7575ae939e408b7966a153eb1c50e54de407f77e3c89468d5e6e6365",
+      "bytes": 1934
+    },
+    {
+      "file": "isaac/sand_replay/two_pass.py",
+      "git_blob_sha1": "5065ac7ef2e6e60fffa49285232db42166bfe6ac",
+      "sha256": "0cee9f41bcfccc2d005a602f35a8a560dc2650fe944f72a65d38e0f6c665513b",
+      "bytes": 2600
+    },
+    {
+      "file": "isaac/stages/cucumber-final.usda",
+      "git_blob_sha1": "8a7312fbdf4ff913ca45dd3a29bcf082d819c657",
+      "sha256": "f3e96d25267c358fdc9c2971c66233eecd23808428eb5b629974613789fc7999",
+      "bytes": 1028016
+    },
+    {
+      "file": "isaac/stages/cucumber-initial.usda",
+      "git_blob_sha1": "c3ffde261edbf9ed7f1e0b6eeab0f56defdb6280",
+      "sha256": "41a369e1326e3a430421a3f4844dec849c365a55d7508672ad9ee43085fce5b2",
+      "bytes": 26351
+    },
+    {
+      "file": "isaac/stages/kitchen-table-material.usda",
+      "git_blob_sha1": "7265f1856c5e45989304d5a548d3a04ed65a511a",
+      "sha256": "a92fb60eccd80e66bc63bfd620d46ef6fba2f69f73af99c29ce2f0c6a372c391",
+      "bytes": 2993
+    },
+    {
+      "file": "isaac/stages/kitchen-window.usda",
+      "git_blob_sha1": "6511dd0f17c386968653ade126c933c912d71f0c",
+      "sha256": "b201dd8b92609728c7729c77ba95218ab4f90a40418245e5b72b79bb678c659c",
+      "bytes": 8191
+    },
+    {
+      "file": "isaac/stages/kitchen.usda",
+      "git_blob_sha1": "55f75c1c914fc2162749d418e584ba4cd959058e",
+      "sha256": "9f4ece7d00c07b7b98e6492917a6f134ce17d7a6a71a06e46eb87529bbf34305",
+      "bytes": 9509
+    },
+    {
+      "file": "isaac/stages/living-room.usda",
+      "git_blob_sha1": "e2ceaefecfcd782914a52870c074919b887b3cd0",
+      "sha256": "9dc3afacc13e9ab5cda2260248f1e196f4cbabddb311458aeeb9bc09c5518cb7",
+      "bytes": 81548
+    },
+    {
+      "file": "isaac/stages/rope-initial.usda",
+      "git_blob_sha1": "9c289e83f0553dc1cf962837208714880bd7b6f0",
+      "sha256": "56b28b8a89360562dd9d2b1983dc27b259d52e987b2d6a9bc023e0b21657cc69",
+      "bytes": 81486
+    },
+    {
+      "file": "isaac/stages/study.usda",
+      "git_blob_sha1": "3fcfecfb95ba0bf40fa6ca56167ec6cad757e346",
+      "sha256": "7180682eb2d7c06c9dfcde42adbd3f40358a0184128be9f5820172d0b45c9e61",
+      "bytes": 3677863
+    },
+    {
+      "file": "isaac/stages/turntable-physics.usda",
+      "git_blob_sha1": "93ce127cd9a86cb9898bc0f47d5f8a07424581b6",
+      "sha256": "a478d0981bb534575db79517aa35b2d6def1f62925b092e7d0f7fb846636cddf",
+      "bytes": 14626
+    },
+    {
+      "file": "simulation/cup/fracture_math.py",
+      "git_blob_sha1": "edae2a8ad198ea329b4341fee3282f0ed164fe94",
+      "sha256": "8cfb9f83a4bc8c1b4185a32c11d13db124994ce0e60b76ebcf0be861a5d2731b",
+      "bytes": 3638
+    },
+    {
+      "file": "simulation/cup/isaac_physx_compat.py",
+      "git_blob_sha1": "ca3f483c572e037b871aa88d6004a58a84eb5e70",
+      "sha256": "7d1ca830859b9ca8f717a24e2dfd01ac41e75fa392cacaa081a06347f7f26c30",
+      "bytes": 8683
+    },
+    {
+      "file": "simulation/cup/simulate_physx_fracture.py",
+      "git_blob_sha1": "9edca8dbf1cf1dab7a8e236e3d150b58212bb78e",
+      "sha256": "a9f11d4c0a956efcc7396a128868a0846b6a8de1d5cef0128c104e3391f9d192",
+      "bytes": 15012
+    },
+    {
+      "file": "simulation/honey/franka-motion-slow.json",
+      "git_blob_sha1": "37d3b4f322ddee6bf89064265690f2ec6668e09a",
+      "sha256": "47f042df458695b5097917a8870485536d538ea1c822ef9980b429f991a32fc7",
+      "bytes": 663514
+    },
+    {
+      "file": "simulation/honey/geometry.py",
+      "git_blob_sha1": "8212eb929250162524b59f60bb7d2c15a97d08bd",
+      "sha256": "dd0d553cb7443da15d6bb63e26c6f5df9027520a0f2c17faac61eb8161bcab80",
+      "bytes": 1989
+    },
+    {
+      "file": "simulation/honey/pour_plan.py",
+      "git_blob_sha1": "6e77bf503e608a6605d21600b90eed43b963fcd6",
+      "sha256": "c392afffd33897e5a9d7604e94681dca0edc05f738071371ad06f207393eccc1",
+      "bytes": 1180
+    },
+    {
+      "file": "simulation/honey/record_franka.py",
+      "git_blob_sha1": "5e522841eaf7544f7f5eac02d6a444a7d9bdc067",
+      "sha256": "309aaf23553fdabe30ef74abadaa908015d85adf38bec8aaed45e40179dae0b2",
+      "bytes": 3410
+    },
+    {
+      "file": "simulation/honey/simulate_honey.py",
+      "git_blob_sha1": "b2516867f65600b833362b98726566536847a1c8",
+      "sha256": "51ea21ba7f18c1d48612abc8252040e668f6cc789136645e65bbca9c0fdbd52a",
+      "bytes": 7574
+    },
+    {
+      "file": "simulation/honey/simulate_metered.py",
+      "git_blob_sha1": "ef4d1ca6388ada4d85b03994a0bbb95305695e2c",
+      "sha256": "0341ef18a575df33150dc21e6b6fd2eba6af7e24e171c771699257f858d4a176",
+      "bytes": 9328
+    },
+    {
+      "file": "simulation/honey/stitch_honey_surface.py",
+      "git_blob_sha1": "d70115511a5f3ff762343b10895d9c5661255aae",
+      "sha256": "73ddc2abfd9a97c2ca3d59963fff60f375d8f25f4946832c23e801a756a01298",
+      "bytes": 18054
+    },
+    {
+      "file": "simulation/honey/viscous_spoon.py",
+      "git_blob_sha1": "a8ded6e713e850bc93c8e6d28277ae66d8087aef",
+      "sha256": "bb463469b12ad0484fdfdb876e8ccd8a059af317de44cd95afad0efbaaee49ee",
+      "bytes": 6297
+    },
+    {
+      "file": "simulation/turntable/sim_turntable.py",
+      "git_blob_sha1": "3006b6efb780210ed4141c54c54251cb220869b1",
+      "sha256": "e7349652005e799bfc243dd569ec2890f3c97f71c91d472adb9f405a9b82321a",
+      "bytes": 10963
+    },
+    {
+      "file": "simulation/turntable/turntable_spec.py",
+      "git_blob_sha1": "e544d9e313c13ad88fc218bb2726ffb8d38b5986",
+      "sha256": "5d45a05c80bce276b64149d4b27cbc0840359c9197ff504724c3fedf7258b875",
+      "bytes": 566
+    }
+  ],
+  "current_video_files": [
+    {
+      "file": "videos/01-cucumber-cutting.mp4",
+      "bytes": 1696719,
+      "sha256": "1a05a147517060792fd27e776277f352a4962c3df3c1301441f65ad8e8053f60"
+    },
+    {
+      "file": "videos/02-sand-scraping.mp4",
+      "bytes": 2450429,
+      "sha256": "a77a82f72f80022e9e0677efdb23a686115ab5465a4f9888da11c8d26b839087"
+    },
+    {
+      "file": "videos/03-rope-shaping.mp4",
+      "bytes": 3092478,
+      "sha256": "a407382b5f7db0fb12b7046f2dcc0eeef82254028c7089aac92a3bd02216035a"
+    },
+    {
+      "file": "videos/04-honey-pour.mp4",
+      "bytes": 5926017,
+      "sha256": "8a240f3b3514bdd0b034eaa7a96d05fccf2e32ec068a40c5f9e995ae634209dc"
+    },
+    {
+      "file": "videos/05-cup-fracture.mp4",
+      "bytes": 5997365,
+      "sha256": "918f44c3d16f65d89971d343fd8e145beb2da0a13049524179f7d6524e511759"
+    },
+    {
+      "file": "videos/06-turntable-operation.mp4",
+      "bytes": 6442036,
+      "sha256": "29ee2c6c6478eb08a1975b936d146ef482709737af689eb9744ebf148ec2f8ff"
+    }
+  ],
+  "scope": "The six original manipulation demonstrations only. No cat code or unrelated demonstrations are included."
+}
