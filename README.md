@@ -4,20 +4,33 @@ Six robot manipulation demonstrations from [Real2Worlds2Real](https://github.com
 
 All six are simulation demonstrations with a Franka arm. They are not real-robot results.
 
-| # | Video (click to play) | Demo | Code | Physics |
+<table>
+  <tr>
+    <td width="33%" valign="top"><video src="https://github.com/user-attachments/assets/86f26d17-8d71-42b9-97ce-14b3a6071050" controls></video><br><b>1. <a href="#1-cucumber-cutting-and-knife-placement">Cucumber Cutting and Knife Placement</a></b><br><a href="isaac/cut"><code>isaac/cut/</code></a></td>
+    <td width="33%" valign="top"><video src="https://github.com/user-attachments/assets/2fb208f8-2a69-4426-b12d-c7fde06a3a1e" controls></video><br><b>2. <a href="#2-robotic-sand-shaping">Robotic Sand Shaping</a></b><br><a href="isaac/sand"><code>isaac/sand/</code></a>, <a href="isaac/sand_replay"><code>isaac/sand_replay/</code></a></td>
+    <td width="33%" valign="top"><video src="https://github.com/user-attachments/assets/3dccb9c1-250c-4b47-b4fc-1573cb4e1e6b" controls></video><br><b>3. <a href="#3-robotic-rope-shaping">Robotic Rope Shaping</a></b><br><a href="isaac/rope"><code>isaac/rope/</code></a></td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><video src="https://github.com/user-attachments/assets/bbde5ee6-dbc1-4ccd-8f17-95589e0d35bb" controls></video><br><b>4. <a href="#4-viscous-honey-pouring">Viscous Honey Pouring</a></b><br><a href="simulation/honey"><code>simulation/honey/</code></a></td>
+    <td width="33%" valign="top"><video src="https://github.com/user-attachments/assets/c4fb0301-8a04-4231-8bc2-870f70017040" controls></video><br><b>5. <a href="#5-cup-lifting-and-impact-fracture">Cup Lifting and Impact Fracture</a></b><br><a href="simulation/cup"><code>simulation/cup/</code></a></td>
+    <td width="33%" valign="top"><video src="https://github.com/user-attachments/assets/53b0d2ad-8009-41ac-b5c4-c19b52891721" controls></video><br><b>6. <a href="#6-record-player-cover-operation">Record-Player Cover Operation</a></b><br><a href="simulation/turntable"><code>simulation/turntable/</code></a></td>
+  </tr>
+</table>
+
+| # | Demo | Code | Physics | Video file |
 | --- | --- | --- | --- | --- |
-| 1 | [![Cucumber cutting](videos/posters/01-cucumber-cutting.jpg)](videos/01-cucumber-cutting.mp4) | **Cucumber Cutting and Knife Placement** | [`isaac/cut/`](isaac/cut) | CPU PhysX (TGS) + runtime mesh slicing |
-| 2 | [![Sand shaping](videos/posters/02-sand-scraping.jpg)](videos/02-sand-scraping.mp4) | **Robotic Sand Shaping** | [`isaac/sand/`](isaac/sand), [`isaac/sand_replay/`](isaac/sand_replay) | PhysX PBD particles |
-| 3 | [![Rope shaping](videos/posters/03-rope-shaping.jpg)](videos/03-rope-shaping.mp4) | **Robotic Rope Shaping** | [`isaac/rope/`](isaac/rope) | CPU PhysX (TGS), 27-link capsule chain |
-| 4 | [![Honey pouring](videos/posters/04-honey-pour.jpg)](videos/04-honey-pour.mp4) | **Viscous Honey Pouring** | [`simulation/honey/`](simulation/honey) | Newton 1.7 implicit MPM |
-| 5 | [![Cup fracture](videos/posters/05-cup-fracture.jpg)](videos/05-cup-fracture.mp4) | **Cup Lifting and Impact Fracture** | [`simulation/cup/`](simulation/cup) | CPU PhysX, impact-triggered prefracture |
-| 6 | [![Record player](videos/posters/06-turntable-operation.jpg)](videos/06-turntable-operation.mp4) | **Record-Player Cover Operation** | [`simulation/turntable/`](simulation/turntable) | CPU PhysX (TGS), hinges + platter motor |
+| 1 | [Cucumber Cutting and Knife Placement](#1-cucumber-cutting-and-knife-placement) | [`isaac/cut/`](isaac/cut) | CPU PhysX (TGS) + runtime mesh slicing | [`videos/01-cucumber-cutting.mp4`](videos/01-cucumber-cutting.mp4) |
+| 2 | [Robotic Sand Shaping](#2-robotic-sand-shaping) | [`isaac/sand/`](isaac/sand), [`isaac/sand_replay/`](isaac/sand_replay) | PhysX PBD particles | [`videos/02-sand-scraping.mp4`](videos/02-sand-scraping.mp4) |
+| 3 | [Robotic Rope Shaping](#3-robotic-rope-shaping) | [`isaac/rope/`](isaac/rope) | CPU PhysX (TGS), 27-link capsule chain | [`videos/03-rope-shaping.mp4`](videos/03-rope-shaping.mp4) |
+| 4 | [Viscous Honey Pouring](#4-viscous-honey-pouring) | [`simulation/honey/`](simulation/honey) | Newton 1.7 implicit MPM | [`videos/04-honey-pour.mp4`](videos/04-honey-pour.mp4) |
+| 5 | [Cup Lifting and Impact Fracture](#5-cup-lifting-and-impact-fracture) | [`simulation/cup/`](simulation/cup) | CPU PhysX, impact-triggered prefracture | [`videos/05-cup-fracture.mp4`](videos/05-cup-fracture.mp4) |
+| 6 | [Record-Player Cover Operation](#6-record-player-cover-operation) | [`simulation/turntable/`](simulation/turntable) | CPU PhysX (TGS), hinges + platter motor | [`videos/06-turntable-operation.mp4`](videos/06-turntable-operation.mp4) |
 
 ## What is here, and what is not
 
 **Included**
 
-- `videos/`: the six demo videos (1280×720, about 20 s each) and one poster frame per video. Checksums are in [`SHA256SUMS`](SHA256SUMS).
+- `videos/`: the six demo videos (1280×720, about 20 s each). Checksums are in [`SHA256SUMS`](SHA256SUMS). The players on this page stream the same files.
 - `isaac/`, `simulation/`, `blender/`: the demo source code and the text USD stages, byte-identical to the authors' source snapshot.
 
 **Not included**
@@ -54,7 +67,9 @@ Run every command from the repository root. In Isaac Sim commands, `python` mean
 
 ## 1. Cucumber Cutting and Knife Placement
 
-**Video:** [`videos/01-cucumber-cutting.mp4`](videos/01-cucumber-cutting.mp4)
+<video src="https://github.com/user-attachments/assets/86f26d17-8d71-42b9-97ce-14b3a6071050" controls></video>
+
+Video file: [`videos/01-cucumber-cutting.mp4`](videos/01-cucumber-cutting.mp4)
 
 A Franka takes a chef's knife from a rack, cuts a cucumber on a chopping board, pushes the pieces apart, and returns the knife to a second rack, in a furnished kitchen.
 
@@ -78,7 +93,9 @@ Physics runs at 120 Hz with 60 Hz control. The cut is explicit mesh slicing and 
 
 ## 2. Robotic Sand Shaping
 
-**Video:** [`videos/02-sand-scraping.mp4`](videos/02-sand-scraping.mp4)
+<video src="https://github.com/user-attachments/assets/2fb208f8-2a69-4426-b12d-c7fde06a3a1e" controls></video>
+
+Video file: [`videos/02-sand-scraping.mp4`](videos/02-sand-scraping.mp4)
 
 A Franka with a flat scraper shapes a sand bed on a desk in a furnished study.
 
@@ -108,7 +125,9 @@ The native task writes `demo.mp4`, `final.png` and `report.json`, and passes on 
 
 ## 3. Robotic Rope Shaping
 
-**Video:** [`videos/03-rope-shaping.mp4`](videos/03-rope-shaping.mp4)
+<video src="https://github.com/user-attachments/assets/3dccb9c1-250c-4b47-b4fc-1573cb4e1e6b" controls></video>
+
+Video file: [`videos/03-rope-shaping.mp4`](videos/03-rope-shaping.mp4)
 
 A Franka reshapes a rope into a target letter by repeated pick-and-place on a table in a furnished living room.
 
@@ -131,7 +150,9 @@ Writes `demo.mp4`, `final.png` and `report.json`. Success requires the released 
 
 ## 4. Viscous Honey Pouring
 
-**Video:** [`videos/04-honey-pour.mp4`](videos/04-honey-pour.mp4)
+<video src="https://github.com/user-attachments/assets/bbde5ee6-dbc1-4ccd-8f17-95589e0d35bb" controls></video>
+
+Video file: [`videos/04-honey-pour.mp4`](videos/04-honey-pour.mp4)
 
 A Franka tilts a honey-filled vessel over a dish in a coffee-bar scene.
 
@@ -163,7 +184,9 @@ The solve writes per-frame NPZ data and a diagnostic report with deposition and 
 
 ## 5. Cup Lifting and Impact Fracture
 
-**Video:** [`videos/05-cup-fracture.mp4`](videos/05-cup-fracture.mp4)
+<video src="https://github.com/user-attachments/assets/c4fb0301-8a04-4231-8bc2-870f70017040" controls></video>
+
+Video file: [`videos/05-cup-fracture.mp4`](videos/05-cup-fracture.mp4)
 
 A Franka lifts and releases a porcelain cup in a ceramics studio; the cup breaks on impact.
 
@@ -189,7 +212,9 @@ The solver writes `initial_physics.usdc`, `fracture_motion.npz` and `fracture_va
 
 ## 6. Record-Player Cover Operation
 
-**Video:** [`videos/06-turntable-operation.mp4`](videos/06-turntable-operation.mp4)
+<video src="https://github.com/user-attachments/assets/53b0d2ad-8009-41ac-b5c4-c19b52891721" controls></video>
+
+Video file: [`videos/06-turntable-operation.mp4`](videos/06-turntable-operation.mp4)
 
 A Franka opens a record player's dust cover, holds it while the platter spins, closes it, releases and retreats, in a listening-booth scene.
 
